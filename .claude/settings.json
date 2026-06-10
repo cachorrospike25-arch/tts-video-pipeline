@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pip:*)",
+      "Bash(pytest:*)",
+      "Bash(ruff:*)",
+      "Bash(ffmpeg:*)"
+    ],
+    "deny": [
+      "Read(./secrets/**)",
+      "Read(./.env*)",
+      "Read(**/*token*.json)",
+      "Read(**/client_secrets.json)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "make lint && make test"
+          }
+        ]
+      }
+    ]
+  }
+}

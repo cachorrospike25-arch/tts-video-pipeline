@@ -1,0 +1,29 @@
+# Secrets — never commit
+.env
+.env.*
+secrets/
+*token*.json
+client_secrets.json
+*service-account*.json
+*-tts-*.json
+~/.gemini_api_key
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated artifacts
+output/
+*.mp4
+*.mp3
+*.wav
+
+# OS
+.DS_Store

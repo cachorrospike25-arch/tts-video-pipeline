@@ -1,0 +1,5 @@
+# Cursor rules — tts-video-pipeline
+
+- Follow AGENTS.md for repo rules, safety constraints, and standard commands.
+- Check docs/architecture.md before changing package layout or provider boundaries.
+- Never commit secrets or generated media.
