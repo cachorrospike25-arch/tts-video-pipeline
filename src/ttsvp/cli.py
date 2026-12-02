@@ -63,6 +63,8 @@ def cmd_render(args: argparse.Namespace) -> int:
         heading=args.heading or "",
         bg_image=Path(args.bg_image) if args.bg_image else None,
     )
+    if args.size:
+        style.width, style.height = (int(v) for v in args.size.lower().split("x"))
 
     rc = 0
     for src in inputs:
@@ -98,6 +100,7 @@ def cmd_render(args: argparse.Namespace) -> int:
                 fallback=not args.no_fallback,
                 style=style,
                 keep_audio=out_video.with_suffix(".mp3") if args.keep_audio else None,
+                provider_kwargs={"voice": args.voice} if args.voice else None,
             )
         except Exception as e:
             print(f"[error] {src.name}: {e}", file=sys.stderr)
@@ -141,6 +144,8 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--title", default=None, help="Video title overlay (single input only).")
     r.add_argument("--heading", default=None, help="Heading line shown above the title.")
     r.add_argument("--bg-image", default=None, help="Background image path.")
+    r.add_argument("--voice", default=None, help="Voice id for the provider (e.g. pf_dora for Kokoro pt-BR).")
+    r.add_argument("--size", default=None, metavar="WxH", help="Video size, e.g. 1080x1920 for vertical.")
     r.add_argument("--keep-audio", action="store_true", help="Keep the intermediate MP3.")
     r.add_argument("--no-fallback", action="store_true", help="Disable Kokoro fallback.")
     r.add_argument("--publish", default=None, choices=("youtube",),

@@ -33,8 +33,13 @@ class KokoroProvider:
                 "(or `pip install kokoro soundfile`)."
             ) from e
 
-        lang_code = "b" if self.voice.startswith("b") else "a"
-        pipeline = KPipeline(lang_code=lang_code, repo_id="hexgrad/Kokoro-82M")
+        # Kokoro voice ids start with the language code: a/b = English,
+        # p = Brazilian Portuguese (pf_dora, pm_alex, pm_santa), etc.
+        lang_code = self.voice[:1] if self.voice[:1] in "abefhijpz" else "a"
+        try:
+            pipeline = KPipeline(lang_code=lang_code, repo_id="hexgrad/Kokoro-82M")
+        except TypeError:  # older kokoro releases have no repo_id argument
+            pipeline = KPipeline(lang_code=lang_code)
         chunks = [audio for _, _, audio in pipeline(text, voice=self.voice, speed=self.speed)]
         if not chunks:
             return False
